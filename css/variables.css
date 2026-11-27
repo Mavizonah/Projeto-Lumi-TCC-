@@ -1,0 +1,19 @@
+/* ==========================================
+   VARIÁVEIS GLOBAIS
+   ========================================== */
+:root {
+    --purple-main: #7B61C8;
+    --purple-dark: #5A43A0;
+    --purple-light: #E8E3F5;
+    --bg-page: #F8F7FC;
+    --bg-card: #FFFFFF;
+    --text-primary: #292633;
+    --text-secondary: #6B6678;
+    --border-color: #E2DFED;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+    --shadow-soft: 0 4px 20px rgba(123, 97, 200, 0.08);
+    --transition-fast: 0.2s ease;
+}

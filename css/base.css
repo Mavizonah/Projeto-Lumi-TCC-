@@ -1,0 +1,24 @@
+/* ==========================================
+   RESET E ESTILOS BASE
+   ========================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+button, a {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    touch-action: manipulation;
+}
