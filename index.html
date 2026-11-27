@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumi - Escola Gaspar Ricardo Júnior</title>
+    
+    <!-- CSS por Ordem de Especificidade -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Overlay para fechar o menu no celular ao clicar fora -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Cabeçalho exclusivo do celular -->
+        <header class="mobile-header">
+            <button id="menuToggleBtn" aria-label="Abrir Menu">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="mobile-title">Lumi - Escola Gaspar</div>
+            <div style="width: 24px;"></div>
+        </header>
+
+        <!-- Barra Lateral / Menu de Navegação -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <h2>Lumi</h2>
+                    <p>Assistente Escolar</p>
+                </div>
+            </div>
+
+            <ul class="nav-list">
+                <li class="nav-item active">
+                    <a href="#" id="nav-home">
+                        <i data-lucide="home"></i> Início
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="https://saladofuturo.educacao.sp.gov.br" target="_blank" rel="noopener">
+                        <i data-lucide="sparkles"></i> Sala do Futuro 
+                        <i data-lucide="external-link" class="icon-ext"></i>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="https://sed.educacao.sp.gov.br" target="_blank" rel="noopener">
+                        <i data-lucide="graduation-cap"></i> SED/Seduc 
+                        <i data-lucide="external-link" class="icon-ext"></i>
+                    </a>
+                </li>
+                <li class="nav-item nav-item-chat">
+                    <a href="#" class="btn-sidebar-chat" id="nav-chat">
+                        <i data-lucide="message-square"></i> Conversar com a Lumi
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                Escola Gaspar Ricardo Júnior
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <!-- TELA INICIAL -->
+            <div class="content-container" id="home-view">
+                
+                <!-- Banner Hero -->
+                <section class="hero-card">
+                    <div class="hero-text">
+                        <span class="hero-badge">Escola Gaspar Ricardo Júnior</span>
+                        <h1>Olá! Eu sou a <span>Lumi</span>.</h1>
+                        <p>Sua assistente virtual escolar. Estou aqui para ajudar você a encontrar informações, orientações e serviços da escola de forma simples e rápida.</p>
+                        <button class="btn-primary" id="btn-hero-chat">
+                            <i data-lucide="message-square"></i> Conversar com a Lumi
+                        </button>
+                    </div>
+                    <div class="avatar-container">
+                        <img src="assets/images/lumi-avatar.png" alt="Lumi Avatar">
+                    </div>
+                </section>
+
+                <!-- Cards de Ação -->
+                <h2 class="section-title">O que você deseja fazer hoje?</h2>
+                <section class="action-grid">
+                    <div class="action-card" id="card-chat">
+                        <div class="card-icon"><i data-lucide="bot"></i></div>
+                        <div class="card-title">Conversar com a Lumi</div>
+                        <div class="card-desc">Tire suas dúvidas e solicite ajuda escolar em tempo real.</div>
+                    </div>
+
+                    <div class="action-card" id="card-biblioteca">
+                        <div class="card-icon"><i data-lucide="file-text"></i></div>
+                        <div class="card-title">Biblioteca de Dicas</div>
+                        <div class="card-desc">Acesse nossa coleção de dicas e recursos para o seu aprendizado.</div>
+                    </div>
+
+                    <a href="https://saladofuturo.educacao.sp.gov.br" target="_blank" rel="noopener" class="action-card">
+                        <div class="card-icon"><i data-lucide="laptop"></i></div>
+                        <div class="card-title">Sala do Futuro</div>
+                        <div class="card-desc">Acesse a plataforma de recursos digitais e aprendizagem.</div>
+                    </a>
+
+                    <a href="https://sed.educacao.sp.gov.br" target="_blank" rel="noopener" class="action-card">
+                        <div class="card-icon"><i data-lucide="book-open"></i></div>
+                        <div class="card-title">Portal SED / Seduc</div>
+                        <div class="card-desc">Acesse o portal oficial da Secretaria da Educação do Estado de São Paulo.</div>
+                    </a>
+                </section>
+            </div>
+
+            <!-- TELA DO CHAT (TYPEBOT) -->
+            <div class="content-container" id="chat-view" style="display: none;">
+                <button class="btn-primary" id="btn-back-home">
+                    <i data-lucide="arrow-left"></i> Voltar ao Início
+                </button>
+                <div id="chat-section">
+                    <typebot-standard style="width: 100%; height: 100%; border: none;"></typebot-standard>
+                </div>
+            </div>
+            
+            
+            <!-- TELA DA BIBLIOTECA DE DICAS -->
+            <div class="content-container" id="library-view" style="display: none;">
+                
+
+                <h1 class="section-title library-title">
+                    Biblioteca de Dicas da Lumi
+                </h1>
+
+                <p class="library-intro">
+                    Encontre dicas para estudar melhor, organizar sua rotina
+                    e compreender os textos escolares.
+                </p>
+
+                <div class="action-grid library-grid">
+                    <div class="action-card library-card" id="tip-studies">
+                        <div class="card-icon library-icon">
+                            <i data-lucide="book-open"></i>
+                        </div>
+                        <div class="card-title">Dicas de estudos</div>
+                        <div class="card-desc">
+                            Estratégias para revisar conteúdos e se preparar para provas.
+                        </div>
+                    </div>
+
+                    <div class="action-card library-card" id="tip-organization">
+                        <div class="card-icon library-icon">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
+                        <div class="card-title">Organização escolar</div>
+                        <div class="card-desc">
+                            Aprenda a planejar tarefas e organizar sua rotina.
+                        </div>
+                    </div>
+
+                    <div class="action-card library-card" id="tip-reading">
+                        <div class="card-icon library-icon">
+                            <i data-lucide="book-text"></i>
+                        </div>
+                        <div class="card-title">Leitura e interpretação</div>
+                        <div class="card-desc">
+                            Dicas para compreender textos e enunciados.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- FIM DA TELA DA BIBLIOTECA -->
+             
+
+<!-- TELA DE DICAS DE ESTUDO -->
+<div class="content-container library-detail-view" id="studies-view" style="display: none;">
+
+    <div class="library-detail-header">
+        <button class="btn-primary library-back-btn" data-library-back>
+            <i data-lucide="arrow-left"></i>
+            Voltar à biblioteca
+        </button>
+
+        <button class="btn-primary library-home-btn" data-library-home>
+            <i data-lucide="house"></i>
+            Início
+        </button>
+    </div>
+
+    <section class="study-panel">
+
+        <!-- APRESENTAÇÃO DA LUMI -->
+        <div class="study-welcome">
+            <div class="study-welcome-text">
+                <span class="study-label">BIBLIOTECA DA LUMI</span>
+
+                <h1>Dicas de estudo</h1>
+
+                <p>
+                    Aprender pode ser mais fácil com as estratégias certas!
+                    Confira algumas dicas para organizar seus estudos,
+                    compreender os conteúdos e se preparar para as provas.
+                </p>
+            </div>
+
+            <!-- IMAGEM DA LUMI -->
+            <div class="study-mascot">
+                <img
+                    src="assets/images/lumi-estudando.png"
+                    alt="Lumi apresentando dicas de estudo"
+                    class="study-mascot-image"
+                >
+            </div>
+        </div>
+
+        <!-- DICAS -->
+        <h2 class="study-section-heading">
+            <i data-lucide="lightbulb"></i>
+            Dicas para aprender melhor
+        </h2>
+
+        <div class="study-tips-grid">
+
+            <article class="study-tip-card">
+                <div class="study-tip-icon">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+                <h3>1. Organize seu tempo</h3>
+                <p>
+                    Anote suas tarefas, confira as datas das provas
+                    e divida os conteúdos em pequenas etapas.
+                    Comece pelo que é mais urgente.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <div class="study-tip-icon">
+                    <i data-lucide="brain"></i>
+                </div>
+                <h3>2. Estude de forma ativa</h3>
+                <p>
+                    Tente explicar o assunto com suas próprias palavras,
+                    responder perguntas sem consultar o material ou
+                    criar cartões de perguntas e respostas.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <div class="study-tip-icon">
+                    <i data-lucide="refresh-cw"></i>
+                </div>
+                <h3>3. Revise aos poucos</h3>
+                <p>
+                    Retome os conteúdos em dias diferentes.
+                    Revisar gradualmente ajuda a lembrar das informações
+                    e evita deixar tudo para a véspera da prova.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <div class="study-tip-icon">
+                    <i data-lucide="coffee"></i>
+                </div>
+                <h3>4. Faça pequenas pausas</h3>
+                <p>
+                    Alterne momentos de concentração com pausas
+                    para descansar. Experimente a técnica Pomodoro
+                    e adapte os intervalos à sua rotina.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <div class="study-tip-icon">
+                    <i data-lucide="message-circle"></i>
+                </div>
+                <h3>5. Tire suas dúvidas</h3>
+                <p>
+                    Anote o que você não entendeu e peça ajuda
+                    ao professor ou à Lumi. Perguntar também
+                    faz parte do aprendizado.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <div class="study-tip-icon">
+                    <i data-lucide="moon"></i>
+                </div>
+                <h3>6. Cuide da sua rotina</h3>
+                <p>
+                    Procure equilibrar os estudos com descanso,
+                    alimentação e momentos de lazer. Estudar bem
+                    também depende de respeitar seus limites.
+                </p>
+            </article>
+
+        </div>
+
+        <!-- MINI DESAFIO -->
+        <section class="study-quiz" id="study-quiz">
+
+            <div class="study-quiz-heading">
+                <i data-lucide="puzzle"></i>
+                <div>
+                    <h2>Desafio da Lumi</h2>
+                    <p>Vamos ver se você aprendeu uma dica?</p>
+                </div>
+            </div>
+
+            <p class="study-quiz-question">
+                Qual estratégia pode ajudar você a compreender
+                melhor um conteúdo estudado?
+            </p>
+
+            <div class="study-quiz-options">
+                <button class="study-quiz-option" data-study-answer="wrong">
+                    A) Apenas copiar o texto várias vezes.
+                </button>
+
+                <button class="study-quiz-option" data-study-answer="correct">
+                    B) Explicar o assunto com suas próprias palavras.
+                </button>
+
+                <button class="study-quiz-option" data-study-answer="wrong">
+                    C) Deixar toda a matéria para a véspera da prova.
+                </button>
+            </div>
+
+            <p
+                class="study-quiz-feedback"
+                id="study-quiz-feedback"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <button
+                type="button"
+                class="study-quiz-retry"
+                id="study-quiz-retry"
+                hidden
+            >
+                Tentar novamente
+            </button>
+
+        </section>
+
+        <p class="study-footer-message">
+            <i data-lucide="heart"></i>
+            Cada pessoa aprende de um jeito. Experimente as dicas
+            e descubra quais funcionam melhor para você!
+        </p>
+
+    </section>
+
+</div>
+<!-- FIM DAS DICAS DE ESTUDO -->
+
+
+ 
+<!-- TELA DE ORGANIZAÇÃO ESCOLAR -->
+<div class="content-container library-detail-view" id="organization-view" style="display: none;">
+
+    <div class="library-detail-header">
+        <button class="btn-primary library-back-btn" data-library-back>
+            <i data-lucide="arrow-left"></i> Voltar à biblioteca
+        </button>
+
+        <button class="btn-primary library-home-btn" data-library-home>
+            <i data-lucide="house"></i> Início
+        </button>
+    </div>
+
+    <section class="study-panel organization-panel">
+
+        <div class="study-welcome">
+            <div class="study-welcome-text">
+                <span class="study-label">BIBLIOTECA DA LUMI</span>
+                <h1>Organização escolar</h1>
+                <p>
+                    Organize sua rotina, acompanhe suas atividades
+                    e encontre maneiras de deixar os estudos mais
+                    tranquilos. Pequenos hábitos fazem diferença!
+                </p>
+            </div>
+
+            <div class="study-mascot">
+                <img
+                    src="assets/images/lumi-organizando.png"
+                    alt="Lumi apresentando dicas de organização escolar"
+                    class="study-mascot-image"
+                >
+            </div>
+        </div>
+
+        <h2 class="study-section-heading">
+            <i data-lucide="calendar-check"></i>
+            Organize sua rotina
+        </h2>
+
+        <div class="study-tips-grid">
+
+            <article class="study-tip-card">
+                <i data-lucide="calendar-days"></i>
+                <h3>Planeje sua semana</h3>
+                <p>
+                    Anote provas, trabalhos e compromissos.
+                    Assim, você consegue visualizar o que precisa
+                    fazer e se preparar com antecedência.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="list-checks"></i>
+                <h3>Faça uma lista de tarefas</h3>
+                <p>
+                    Escreva suas atividades e marque cada uma
+                    quando terminar. Isso ajuda a acompanhar
+                    seu progresso e lembrar das pendências.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="flag"></i>
+                <h3>Defina prioridades</h3>
+                <p>
+                    Comece pelas tarefas com prazo mais próximo
+                    ou que exigem mais atenção. Depois, organize
+                    as atividades menores.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="bell"></i>
+                <h3>Não esqueça os prazos</h3>
+                <p>
+                    Use lembretes para provas, entregas e
+                    trabalhos. Confira as datas com frequência
+                    para evitar imprevistos.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="folder-open"></i>
+                <h3>Organize seus materiais</h3>
+                <p>
+                    Separe cadernos, arquivos e anotações
+                    por matéria. Deixar tudo fácil de encontrar
+                    economiza tempo na hora de estudar.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="refresh-cw"></i>
+                <h3>Revise seu planejamento</h3>
+                <p>
+                    No fim da semana, confira o que conseguiu
+                    concluir e reorganize o que ficou pendente.
+                    Seu planejamento pode mudar quando necessário.
+                </p>
+            </article>
+
+        </div>
+
+        <!-- ÁREA DE PLANNERS PARA DOWNLOAD -->
+        <section class="planner-section">
+
+            <div class="planner-heading">
+                <i data-lucide="notebook-pen"></i>
+                <div>
+                    <h2>Planners da Lumi</h2>
+                    <p>
+                        Baixe materiais para planejar seus estudos
+                        e organizar suas tarefas escolares.
+                    </p>
+                </div>
+            </div>
+
+            <div class="planner-grid">
+
+                <article class="planner-card">
+                    <div class="planner-card-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+
+                    <h3>Planner semanal</h3>
+                    <p>
+                        Organize seus horários, tarefas e compromissos
+                        durante a semana.
+                    </p>
+
+                    <a
+                        href="assets/planners/planner-semanal.pdf"
+                        class="planner-download-btn"
+                        download
+                    >
+                        <i data-lucide="download"></i>
+                        Baixar planner
+                    </a>
+                </article>
+
+                <article class="planner-card">
+                    <div class="planner-card-icon">
+                        <i data-lucide="clipboard-check"></i>
+                    </div>
+
+                    <h3>Lista de tarefas</h3>
+                    <p>
+                        Registre trabalhos, atividades e prazos
+                        que você precisa acompanhar.
+                    </p>
+
+                    <a
+                        href="assets/planners/lista-de-tarefas.pdf"
+                        class="planner-download-btn"
+                        download
+                    >
+                        <i data-lucide="download"></i>
+                        Baixar planner
+                    </a>
+                </article>
+
+                <article class="planner-card">
+                    <div class="planner-card-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+
+                    <h3>Planejamento de estudos</h3>
+                    <p>
+                        Distribua as matérias que deseja revisar
+                        e acompanhe seus estudos.
+                    </p>
+
+                    <a
+                        href="assets/planners/planejamento-de-estudos.pdf"
+                        class="planner-download-btn"
+                        download
+                    >
+                        <i data-lucide="download"></i>
+                        Baixar planner
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <p class="study-footer-message">
+            <i data-lucide="heart"></i>
+            Você não precisa organizar tudo de uma vez.
+            Comece com pequenos passos e encontre uma rotina
+            que funcione para você!
+        </p>
+
+    </section>
+</div>
+<!-- FIM DA TELA DE ORGANIZAÇÃO ESCOLAR -->
+
+
+ 
+<!-- TELA DE LEITURA E INTERPRETAÇÃO -->
+<div class="content-container library-detail-view" id="reading-view" style="display: none;">
+
+    <div class="library-detail-header">
+        <button class="btn-primary library-back-btn" data-library-back>
+            <i data-lucide="arrow-left"></i> Voltar à biblioteca
+        </button>
+
+        <button class="btn-primary library-home-btn" data-library-home>
+            <i data-lucide="house"></i> Início
+        </button>
+    </div>
+
+    <section class="study-panel reading-panel">
+
+        <div class="study-welcome">
+            <div class="study-welcome-text">
+                <span class="study-label">BIBLIOTECA DA LUMI</span>
+                <h1>Leitura e interpretação</h1>
+                <p>
+                    Ler é muito mais do que reconhecer palavras!
+                    Aprenda a identificar ideias, compreender
+                    enunciados e descobrir o que um texto realmente
+                    quer transmitir.
+                </p>
+            </div>
+
+            <div class="study-mascot">
+                <img
+                    src="assets/images/lumi-lendo.png"
+                    alt="Lumi lendo um livro"
+                    class="study-mascot-image"
+                >
+            </div>
+        </div>
+
+        <h2 class="study-section-heading">
+            <i data-lucide="book-open"></i>
+            Dicas para interpretar melhor
+        </h2>
+
+        <div class="study-tips-grid">
+
+            <article class="study-tip-card">
+                <i data-lucide="scan-text"></i>
+                <h3>Encontre a ideia principal</h3>
+                <p>
+                    Pergunte a si mesmo: sobre o que esse texto
+                    está falando? Procure a mensagem central,
+                    sem se prender apenas aos detalhes.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="message-circle"></i>
+                <h3>Leia o enunciado com atenção</h3>
+                <p>
+                    Identifique o que a questão está pedindo.
+                    Palavras como explicar, comparar e justificar
+                    indicam o tipo de resposta esperado.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="search"></i>
+                <h3>Observe o contexto</h3>
+                <p>
+                    Se encontrar uma palavra desconhecida,
+                    leia a frase inteira. As palavras ao redor
+                    podem ajudar a entender seu significado.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="lightbulb"></i>
+                <h3>Perceba o que está implícito</h3>
+                <p>
+                    Nem toda informação aparece diretamente.
+                    Observe as pistas do texto para compreender
+                    o que pode ser sugerido pelo autor.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="message-square"></i>
+                <h3>Identifique a intenção do autor</h3>
+                <p>
+                    Reflita se o texto pretende informar,
+                    convencer, criticar, emocionar ou divertir.
+                    Isso ajuda a compreender sua mensagem.
+                </p>
+            </article>
+
+            <article class="study-tip-card">
+                <i data-lucide="check-circle"></i>
+                <h3>Volte ao texto para conferir</h3>
+                <p>
+                    Antes de escolher uma resposta, procure
+                    trechos que sustentem sua interpretação.
+                    Evite responder apenas pelo que você acha.
+                </p>
+            </article>
+
+        </div>
+
+                <!-- DESAFIO DE INTERPRETAÇÃO -->
+        <section class="study-quiz" id="reading-quiz">
+
+            <h2>
+                <i data-lucide="brain"></i>
+                Desafio da Lumi
+            </h2>
+
+            <p class="reading-quiz-intro">
+                Teste sua interpretação de texto! Leia com atenção,
+                escolha uma alternativa e descubra sua pontuação no final.
+            </p>
+
+            <div id="reading-quiz-game">
+
+                <div class="reading-quiz-progress">
+                    <span id="reading-question-number">Pergunta 1 de 5</span>
+                    <span id="reading-question-score">Acertos: 0</span>
+                </div>
+
+                <div class="reading-quiz-progress-bar">
+                    <div id="reading-quiz-progress-fill"></div>
+                </div>
+
+                <p class="reading-quiz-text" id="reading-passage"></p>
+
+                <p class="reading-quiz-question" id="reading-question"></p>
+
+                <div class="study-quiz-options" id="reading-options"></div>
+
+                <p
+                    class="study-quiz-feedback"
+                    id="reading-quiz-feedback"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+                <button
+                    type="button"
+                    class="btn-primary"
+                    id="reading-next-question"
+                    hidden>
+                    Próxima pergunta
+                </button>
+
+            </div>
+
+            <div id="reading-quiz-result" hidden>
+                <h3 id="reading-result-title">Desafio concluído!</h3>
+                <p id="reading-result-message"></p>
+
+                <button
+                    type="button"
+                    class="btn-primary"
+                    id="reading-quiz-retry">
+                    <i data-lucide="rotate-ccw"></i>
+                    Tentar novamente
+                </button>
+            </div>
+
+        </section>
+        <!-- FIM DO DESAFIO DE INTERPRETAÇÃO -->
+
+
+        </main>
+    </div>
+
+    <!-- Script do Typebot (DENTRO do body, antes do fechamento) -->
+    <script type="module">
+  import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0/dist/web.js';
+
+  Typebot.initStandard({ typebot: "lumi-assistente-virtual" });
+</script>
+
+
+
+    <!-- Scripts JavaScript do Projeto -->
+    <script src="js/config.js"></script>
+    <script src="js/lumi-speech.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>
